@@ -6,9 +6,15 @@ A lightweight network packet sniffer built with Python and Scapy that captures l
 
 - Captures live IP traffic (TCP/UDP) on the local machine's network interface
 - Extracts and displays source IP, destination IP, protocol, and ports for each packet
-- Runs continuously until manually stopped (Ctrl+C)
+- Runs continuously until manually stopped
 - Logs every captured packet to `sniffer_log.txt` with a timestamp, building a persistent record across sessions
 - Includes a basic intrusion-detection feature: flags any source IP that contacts more than N unique destination ports within a short time window — a common signature of port scanning
+- Available in two versions: a command-line version and a GUI version with Start/Stop controls
+
+## Two versions included
+
+- **`sniffer.py`** — command-line version, runs in a terminal, stopped with Ctrl+C
+- **`sniffer_gui.py`** — GUI version built with Tkinter, featuring Start/Stop buttons and a live scrolling output window. Runs packet capture on a background thread so the interface stays responsive while sniffing. Same logging and detection logic as the CLI version.
 
 ## Why I built it
 
@@ -19,6 +25,8 @@ This project was built to understand, hands-on, how tools like Wireshark and bas
 - **Python 3** — core logic
 - **Scapy** — packet capture and parsing library
 - **Npcap** — Windows driver enabling raw packet access (required since Windows blocks this by default; Linux/Mac have equivalent access built in via libpcap)
+- **Tkinter** — built-in Python GUI library, used for the GUI version's window, buttons, and live output display
+- **Threading** — runs packet capture on a background thread in the GUI version so the interface stays responsive while sniffing
 
 ## How it works
 
@@ -53,13 +61,19 @@ This tool only captures traffic to/from the device it's run on. On modern switch
 ```bash
 pip install scapy
 # Install Npcap first if on Windows: https://npcap.com
+
+# Command-line version:
 python sniffer.py
+
+# GUI version:
+python sniffer_gui.py
 ```
-Run from an Administrator/root terminal (required for raw packet access). Press Ctrl+C to stop.
+Run from an Administrator/root terminal (required for raw packet access). CLI version stops with Ctrl+C; GUI version has a Stop button.
 
 ## Possible future improvements
 
-- Add a GUI or dashboard view instead of raw console output
 - Export logs to CSV for easier analysis in Excel/pandas
 - Add email/notification alerts instead of just console/log output
 - Test detection against a real `nmap` scan of localhost for validated proof-of-function
+- Add a live packet-count/alert graph to the GUI version
+
